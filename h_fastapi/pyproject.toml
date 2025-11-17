@@ -1,0 +1,61 @@
+[project]
+name = "h-fastapi"
+version = "0.1.0"
+description = "FastAPI application with OpenAI Agent SDK integration"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "openai-agents",
+    "openai",
+    "fastapi",
+    "sqlalchemy",
+    "alembic",
+    "python-dotenv",
+    "pytest",
+    "httpx",
+    "uvicorn",
+    "pydantic",
+    "tenacity",
+    "structlog",
+    "pydantic-settings",
+    "tzdata>=2025.2",
+]
+
+[project.scripts]
+h-fastapi = "h_fastapi:main"
+
+[build-system]
+requires = ["uv_build>=0.8.19,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = [
+    "--strict-markers",
+    "--tb=short",
+    "--cov=h_fastapi",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-branch",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[coverage.run]
+branch = true
+source = ["h_fastapi"]
+
+[coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "pass",
+    "\\.\\.\\.",
+]

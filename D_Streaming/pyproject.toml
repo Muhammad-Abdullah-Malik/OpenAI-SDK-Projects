@@ -1,0 +1,18 @@
+[project]
+name = "d-streaming"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dotenv>=0.9.9",
+    "openai-agents>=0.3.3",
+    "rich>=14.1.0",
+]
+
+[project.scripts]
+d-streaming = "d_streaming:main"
+agent="d_streaming.main:main"
+[build-system]
+requires = ["uv_build>=0.8.19,<0.9.0"]
+build-backend = "uv_build"
